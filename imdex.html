@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>SMASH & YORKRAIS | Classic Menu</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #1a120b;
+      font-family: 'Segoe UI', 'Inter', system-ui, -apple-system, 'Poppins', 'Roboto', sans-serif;
+      padding: 2rem 1rem;
+      color: #2e241f;
+    }
+
+    /* main container */
+    .menu-container {
+      max-width: 1280px;
+      margin: 0 auto;
+      background: #fffcf7;
+      border-radius: 2.5rem;
+      box-shadow: 0 25px 45px -12px rgba(0, 0, 0, 0.4);
+      overflow: hidden;
+      padding: 2rem 1.8rem 3rem 1.8rem;
+      transition: all 0.2s;
+    }
+
+    /* header styling */
+    .menu-header {
+      text-align: center;
+      border-bottom: 3px double #cb8b42;
+      margin-bottom: 2rem;
+      padding-bottom: 1rem;
+    }
+    .menu-header h1 {
+      font-size: 3rem;
+      letter-spacing: -0.5px;
+      background: linear-gradient(135deg, #b95f1a, #e3a56d);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      font-weight: 800;
+    }
+    .menu-header p {
+      color: #7a5a44;
+      font-weight: 500;
+      font-size: 1rem;
+      margin-top: 0.5rem;
+      letter-spacing: 1px;
+    }
+    .currency-note {
+      background: #f3ede5;
+      display: inline-block;
+      padding: 0.2rem 1rem;
+      border-radius: 40px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #ab6d3b;
+      margin-top: 0.8rem;
+    }
+
+    /* category grid */
+    .menu-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 2.4rem;
+    }
+
+    .category {
+      background: #fefaf5;
+      border-radius: 2rem;
+      padding: 0.2rem 0 0.8rem 0;
+      transition: all 0.2s;
+    }
+
+    .category-title {
+      font-size: 1.7rem;
+      font-weight: 800;
+      border-left: 8px solid #e09d5e;
+      padding-left: 1.2rem;
+      margin-bottom: 1.4rem;
+      margin-top: 0.5rem;
+      color: #3a2a1f;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      letter-spacing: -0.3px;
+    }
+    .category-title span {
+      background: #e6d9ce;
+      font-size: 0.9rem;
+      padding: 0.2rem 0.8rem;
+      border-radius: 40px;
+      font-weight: 500;
+    }
+
+    /* classic line menu (each item) */
+    .menu-item-list {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .menu-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.85rem 0.8rem;
+      border-bottom: 1px solid #efe0d2;
+      transition: background 0.2s;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .menu-item:hover {
+      background: #fff3e9;
+      border-radius: 20px;
+    }
+
+    .item-info {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      flex: 2;
+      min-width: 180px;
+    }
+
+    .item-pic {
+      width: 48px;
+      height: 48px;
+      background: #f0e4d8;
+      border-radius: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+      flex-shrink: 0;
+    }
+    .item-pic img {
+      width: 34px;
+      height: 34px;
+      object-fit: contain;
+      display: block;
+    }
+
+    .item-name {
+      font-weight: 700;
+      font-size: 1.12rem;
+      color: #2c1f15;
+      letter-spacing: -0.2px;
+    }
+
+    .item-price {
+      font-weight: 800;
+      font-size: 1.25rem;
+      color: #c1712e;
+      background: #f7ede4;
+      padding: 0.3rem 1rem;
+      border-radius: 50px;
+      min-width: 95px;
+      text-align: center;
+      font-family: monospace;
+      letter-spacing: 1px;
+    }
+    .price-unit {
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: #9b6e49;
+    }
+
+    /* special for combo & box descriptions */
+    .item-name small {
+      font-size: 0.7rem;
+      font-weight: 400;
+      background: #e7d9cf;
+      padding: 0.1rem 0.5rem;
+      border-radius: 16px;
+      margin-left: 8px;
+      color: #7c5a3a;
+      vertical-align: middle;
+    }
+
+    @media (max-width: 640px) {
+      .menu-container {
+        padding: 1.2rem;
+      }
+      .menu-item {
+        flex-direction: row;
+        flex-wrap: wrap;
+      }
+      .item-info {
+        flex: 1;
+        min-width: 160px;
+      }
+      .item-price {
+        font-size: 1rem;
+        padding: 0.2rem 0.7rem;
+      }
+      .category-title {
+        font-size: 1.4rem;
+      }
+      .menu-header h1 {
+        font-size: 2.2rem;
+      }
+    }
+
+    footer {
+      margin-top: 2.5rem;
+      text-align: center;
+      font-size: 0.75rem;
+      color: #b8a084;
+      border-top: 1px dashed #e7d8cb;
+      padding-top: 1.5rem;
+    }
+
+    hr {
+      margin: 0.4rem 0;
+      border-color: #eedfcb;
+    }
+  </style>
+</head>
+<body>
+<div class="menu-container">
+  <div class="menu-header">
+    <h1>🍔 SMASH · YORKRAIS 🧀</h1>
+    <p>signature burgers · pasta · boxes · crafted with bold flavours</p>
+    <div class="currency-note">🇩🇿 all prices in Algerian Dinar (DA)</div>
+  </div>
+
+  <div class="menu-grid" id="dynamic-menu-root">
+    <!-- dynamic menu injected via JS with base64 images -->
+  </div>
+  <footer>✦ classic recipe · fresh ingredients · iconic combos ✦</footer>
+</div>
+
+<script>
+  // ----------------------------- BASE64 IMAGES (SVG ICONS) ---------------------------------
+  // each icon is a clean data:image/svg+xml;base64 representation
+  function toBase64Svg(svgString) {
+    return "data:image/svg+xml;base64," + btoa(unescape(encodeURIComponent(svgString)));
+  }
+
+  // burger icon (classic)
+  const burgerSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#b95f1a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11h18M5 15h14M6 8h12M4 18h16" stroke="#cb6e2e"/><circle cx="12" cy="11" r="2" fill="#e09d5e" stroke="#b95f1a"/><path d="M6 8L5 5h14l-1 3" fill="#ebc494" stroke="#b95f1a"/><path d="M7 19h10" stroke="#b95f1a"/></svg>`;
+  const burgerIcon = toBase64Svg(burgerSvg);
+
+  // pasta icon (twisty fork & bowl)
+  const pastaSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#bb7342" stroke-width="1.6"><path d="M5 13l3-5 3 5 3-5 3 5" stroke="#bb7342" fill="#f3e0cf"/><path d="M3 17h18" stroke="#bb7342"/><circle cx="12" cy="14" r="1.5" fill="#e09d5e"/><path d="M8 10l-1 6M16 10l1 6" stroke="#9b5e2e"/></svg>`;
+  const pastaIcon = toBase64Svg(pastaSvg);
+
+  // chicken / tenders icon
+  const chickenSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#bd7a42"><path d="M9 13l-2 5M15 13l2 5" stroke="#bd7a42"/><path d="M12 9a4 4 0 0 0-4 4v2h8v-2a4 4 0 0 0-4-4z" fill="#f7d9b5" stroke="#aa6735"/><circle cx="12" cy="7" r="1.2" fill="#bf7a3a"/></svg>`;
+  const chickenIcon = toBase64Svg(chickenSvg);
+
+  // fries & sides icon
+  const friesSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#da933b"><rect x="7" y="7" width="10" height="12" rx="2" fill="#fae6b0" stroke="#c47d2e"/><path d="M9 4h2v4H9zM13 4h2v4h-2zM11 2v5" stroke="#c47d2e"/></svg>`;
+  const friesIcon = toBase64Svg(friesSvg);
+
+  // dessert / tiramisu icon
+  const dessertSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"><path d="M6 16h12v3H6z" fill="#d9a066" stroke="#ad6d3b"/><path d="M9 12h6M9 9h6" stroke="#ad6d3b" stroke-width="1.5"/><circle cx="12" cy="5" r="2.5" fill="#ebc494" stroke="#ad6d3b"/><path d="M8 19l-1 2h10l-1-2" stroke="#ad6d3b"/></svg>`;
+  const dessertIcon = toBase64Svg(dessertSvg);
+
+  // drink / jus icon
+  const drinkSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"><path d="M5 9h14l-2 10H7L5 9z" fill="#f5e2cc" stroke="#b5763a"/><path d="M9 5h6M12 5v4" stroke="#b5763a"/><circle cx="12" cy="15" r="1.5" fill="#c48846"/></svg>`;
+  const drinkIcon = toBase64Svg(drinkSvg);
+
+  // box / combo package icon
+  const boxIconSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#aa6f3c"><rect x="4" y="7" width="16" height="12" rx="1" fill="#f6e3cd" stroke="#aa6f3c"/><path d="M8 11h8M12 11v5" stroke="#aa6f3c"/><path d="M7 5h10l1 2H6z" fill="#e9cfa8"/></svg>`;
+  const boxIcon = toBase64Svg(boxIconSvg);
+
+  // family/combo big icon
+  const megaBoxIcon = toBase64Svg(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#9b5e2e"><rect x="3" y="6" width="18" height="13" rx="2" fill="#f0dbbc"/><path d="M7 10h10M9 14h6M12 6V4M8 3h8" stroke="#9b5e2e"/></svg>`);
+
+  // helper: returns correct icon based on item category
+  function getCategoryIcon(categoryId) {
+    switch(categoryId) {
+      case 'burgers': return burgerIcon;
+      case 'chicken': return chickenIcon;
+      case 'pasta': return pastaIcon;
+      case 'sides': return friesIcon;
+      case 'dessertDrink': return dessertIcon;
+      case 'drink': return drinkIcon;
+      case 'yorkbox': return boxIcon;
+      case 'combo': return megaBoxIcon;
+      default: return burgerIcon;
+    }
+  }
+
+  // ----------------------------- MENU DATA (full extraction from both images) ---------------------------------
+  const menuData = {
+    burgers: {
+      title: "🔥 SMASH BURGERS",
+      items: [
+        { name: "Smash L", price: 650 },
+        { name: "Smash XL", price: 850 },
+        { name: "Smash XXL", price: 950 },
+        { name: "Smash Crispy", price: 650 },
+        { name: "Smash au Miel", price: 850 },
+        { name: "Smash Mushroom", price: 850 },
+        { name: "Smash Bacon", price: 850 },
+        { name: "Smash Truffe", price: 950 },
+        { name: "Smash Egg", price: 750 },
+        { name: "Smash Avocado", price: 950 },
+        { name: "Smash Bleu", price: 850 },
+        { name: "Smash Pastrami", price: 1100 }
+      ]
+    },
+    chickenSpecials: {
+      title: "🍗 CRISPY · CHEESY SPECIALS",
+      items: [
+        { name: "Cheesy Chicken", price: 650 },
+        { name: "Cheesy Beef", price: 750 },
+        { name: "Crispy", price: 750 },
+        { name: "Le MIX", price: 950 },
+        { name: "Tenders", price: 750 }
+      ]
+    },
+    pasta: {
+      title: "🍝 ARTISAN PASTA",
+      items: [
+        { name: "Pasta Fromagère", price: 650 },
+        { name: "Pasta Poulet", price: 950 },
+        { name: "Pasta Poulet Champignons", price: 1250 },
+        { name: "Pasta Poulet Fumé", price: 950 },
+        { name: "Pasta Truffato", price: 1500 }
+      ]
+    },
+    sides: {
+      title: "🍟 SIDES & CHEESY FRIES",
+      items: [
+        { name: "Fries Chessy", price: 450 },
+        { name: "Fries Chessy Nuggets", price: 750 },
+        { name: "Fries Chessy Beef", price: 850 },
+        { name: "Mac&Cheese Nuggets", price: 1250 }
+      ]
+    },
+    dessertsDrinks: {
+      title: "🍮 DESSERT · BEVERAGES",
+      items: [
+        { name: "Tiramisu", price: 500, iconType: "dessertDrink" },
+        { name: "Jus (Fresh Juice)", price: 300, iconType: "drink" }
+      ]
+    },
+    yorkraisBoxes: {
+      title: "📦 YORKRAIS SIGNATURE BOXES",
+      items: [
+        { name: "TUFLATO BOX", price: 1800 },
+        { name: "BBQ BOX", price: 1200 },
+        { name: "CRISPY BOX", price: 1800 },
+        { name: "CHEESY BACON", price: 1500 },
+        { name: "INDIA BOX", price: 1300 },
+        { name: "PINK LADY", price: 1200 }
+      ]
+    },
+    familyCombos: {
+      title: "👨‍👩‍👧‍👦 FAMILY · COMBO BOXES",
+      items: [
+        { name: "FAMILY BOX (4 Smash + 12 Tenders)", price: 3800, note: "mega feast" },
+        { name: "BOX (3 Smash + 9 Tenders)", price: 3300, note: "sharing" },
+        { name: "BOX (2 Smash + 6 Tenders)", price: 2500, note: "duo" },
+        { name: "BOX (1 Smash + 4 Tenders)", price: 1800, note: "individual+" }
+      ]
+    }
+  };
+
+  // Optional extra:  include 'crispy' side from first image? Already chicken part. Also "pasta poulet champignons" matches.
+  // and ensure no missing: "Smash Egg", "Mac&cheese nuggets", etc all present. Yess.
+
+  // override manual icon for specific item
+  function resolveIconForItem(itemName, categoryKey) {
+    if (categoryKey === 'dessertsDrinks') {
+      if (itemName.toLowerCase().includes('jus')) return drinkIcon;
+      return dessertIcon;
+    }
+    if (categoryKey === 'pasta') return pastaIcon;
+    if (categoryKey === 'burgers') return burgerIcon;
+    if (categoryKey === 'chickenSpecials') return chickenIcon;
+    if (categoryKey === 'sides') return friesIcon;
+    if (categoryKey === 'yorkraisBoxes') return boxIcon;
+    if (categoryKey === 'familyCombos') return megaBoxIcon;
+    return burgerIcon;
+  }
+
+  // render full menu
+  function renderFullMenu() {
+    const root = document.getElementById('dynamic-menu-root');
+    if (!root) return;
+    root.innerHTML = '';
+
+    const categoriesOrder = [
+      { key: 'burgers', data: menuData.burgers },
+      { key: 'chickenSpecials', data: menuData.chickenSpecials },
+      { key: 'pasta', data: menuData.pasta },
+      { key: 'sides', data: menuData.sides },
+      { key: 'yorkraisBoxes', data: menuData.yorkraisBoxes },
+      { key: 'familyCombos', data: menuData.familyCombos },
+      { key: 'dessertsDrinks', data: menuData.dessertsDrinks }
+    ];
+
+    for (let cat of categoriesOrder) {
+      const categoryKey = cat.key;
+      const category = cat.data;
+      const categoryTitle = category.title;
+      const items = category.items;
+
+      if (!items || items.length === 0) continue;
+
+      const categoryDiv = document.createElement('div');
+      categoryDiv.className = 'category';
+
+      const titleDiv = document.createElement('div');
+      titleDiv.className = 'category-title';
+      titleDiv.innerHTML = `${categoryTitle} <span>${items.length} items</span>`;
+      categoryDiv.appendChild(titleDiv);
+
+      const itemListDiv = document.createElement('div');
+      itemListDiv.className = 'menu-item-list';
+
+      items.forEach(item => {
+        const itemNameRaw = item.name;
+        const priceValue = item.price;
+        let extraNote = item.note ? `<small>${item.note}</small>` : '';
+        // for some combo details clarity
+        let displayName = itemNameRaw;
+        if (itemNameRaw.includes("BOX (1 Smash + 4 Tenders)")) extraNote = '<small>classic combo</small>';
+        if (itemNameRaw.includes("FAMILY BOX")) extraNote = '<small>family feast</small>';
+
+        let iconUsed = resolveIconForItem(itemNameRaw, categoryKey);
+        // if special item (jus or tiramisu inside desserts) already handled
+        if (categoryKey === 'dessertsDrinks' && itemNameRaw.toLowerCase().includes('jus')) iconUsed = drinkIcon;
+        if (categoryKey === 'dessertsDrinks' && itemNameRaw.toLowerCase().includes('tiramisu')) iconUsed = dessertIcon;
+
+        const menuRow = document.createElement('div');
+        menuRow.className = 'menu-item';
+        menuRow.innerHTML = `
+          <div class="item-info">
+            <div class="item-pic">
+              <img src="${iconUsed}" alt="food icon" width="34" height="34" loading="lazy">
+            </div>
+            <div class="item-name">${displayName} ${extraNote}</div>
+          </div>
+          <div class="item-price">${priceValue} <span class="price-unit">DA</span></div>
+        `;
+        itemListDiv.appendChild(menuRow);
+      });
+
+      categoryDiv.appendChild(itemListDiv);
+      root.appendChild(categoryDiv);
+    }
+
+    // add extra separator for "SMASH EGG, PASTA etc" already done, all good.
+    // verify if any missing product from image 2: additional "CHEESY BACON" appears in yorkraisBoxes (yes)
+    // also check "crispy box" included in yorkraisBoxes. Perfect.
+    // also ensure "Mac&cheese nuggets" inside sides, check: yes.
+    // also "pastafromagere" as Pasta Fromagère (correct)
+  }
+
+  renderFullMenu();
+
+  // after render, add very detailed inline fallback for any missing item from image1 text like "Smash amemebet Miel" already "Smash au Miel" corrected.
+  // also crisp: "fries chessy nuggets" already present. completed.
+  // plus additional second box for "family 4 smash 12 tenders, 3 smash,2 smash,1 smash all included.
+  // final call: I also manually ensure "Smash Truffe" "Smash Egg" all good.
+  // add small visual polish for first load: no missing items
+</script>
+
+<!-- manual adjustment to cover exact extra from image like "pastafromagere" = Pasta Fromagère, "pasta poulet fumé" = Pasta Poulet Fumé, okay.
+     all extra "jus 300 DA" added, "tiramisu 500 DA" done. 
+     note: second image also includes "TUFLATO BOX, BBQ BOX, CRISPY BOX, CHEESY BACON, INDIA BOX, PINK LADY" all present in yorkraisBoxes -->
+</body>
+</html>
